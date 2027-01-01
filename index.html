@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Snake — IfX3Dev</title>
+  <meta name="description" content="Infinite Snake by IfX3Dev: an expanding-grid reptile evolution arcade game built for mobile and desktop.">
+  <style>
+    :root {
+      --bg: #1a1612;
+      --bg-glow: #2a241d;
+      --surface: #241f1a;
+      --text: #f5eee2;
+      --muted: #c2b6a6;
+      --brand: #68ab7b;
+      --brand-deep: #3d6b4b;
+      --gold: #e2af4a;
+      --ruby: #f44e7c;
+      --border: #3d352c;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f3ede2;
+        --bg-glow: #ebe2d3;
+        --surface: #faf6ef;
+        --text: #221d18;
+        --muted: #5a5045;
+        --brand: #2c6e49;
+        --brand-deep: #215437;
+        --gold: #b57b16;
+        --ruby: #c9325e;
+        --border: #dad0c0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 65%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 18px 56px;
+    }
+    main {
+      width: 100%;
+      max-width: 780px;
+    }
+    .hero {
+      text-align: center;
+      padding: 12px 0 32px;
+    }
+    .emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      display: block;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+    }
+    .studio-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .pill-primary {
+      background: var(--brand);
+      border-color: var(--brand-deep);
+      color: #faf4e8;
+    }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 28px 0;
+      border: 0;
+    }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      padding: 4px 0;
+    }
+    .item h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+    .item p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .support {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+    .support h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--brand);
+    }
+    .support p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    a {
+      color: var(--brand);
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <svg class="emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="6" width="108" height="108" rx="22" fill="#241F1A" stroke="#E2AF4A" stroke-width="3"/>
+        <path d="M36 82 C26 70, 28 46, 46 38 C64 30, 84 40, 84 58 C84 74, 68 84, 54 78 C43 73, 42 58, 52 52 C60 47, 70 52, 70 60" stroke="#68AB7B" stroke-width="13" stroke-linecap="round"/>
+        <path d="M36 82 C26 70, 28 46, 46 38 C64 30, 84 40, 84 58 C84 74, 68 84, 54 78 C43 73, 42 58, 52 52 C60 47, 70 52, 70 60" stroke="#9BD3AA" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 9"/>
+        <circle cx="71" cy="61" r="8.5" fill="#4A7C59"/>
+        <circle cx="74" cy="58.5" r="2.2" fill="#FAF4E8"/>
+        <circle cx="74.6" cy="58.5" r="1.1" fill="#181410"/>
+        <path d="M79 63 L87 65 M84 64.2 L88 61.5 M84 64.2 L88 67.5" stroke="#F44E7C" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="studio-tag">IfX3Dev</div>
+      <h1>Infinite Snake</h1>
+      <p class="tagline">
+        Fill the grid, watch the world expand, and evolve from a tiny Barbados Threadsnake into legendary serpents across seamless wrap-around arenas.
+      </p>
+      <div class="badge-row">
+        <span class="pill pill-primary">Android &middot; Coming Soon to Google Play</span>
+        <a class="pill" href="privacy.html">Privacy Policy</a>
+        <a class="pill" href="terms.html">Terms of Use</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="highlights" aria-label="Game highlights">
+      <div class="item">
+        <h2>Expanding Arenas</h2>
+        <p>Every 100% grid fill seamlessly expands the board and saves a per-species checkpoint so your climb keeps moving forward.</p>
+      </div>
+      <div class="item">
+        <h2>12 Reptile Species</h2>
+        <p>Unlock real-world and mythical snakes with distinct field-guide emblems, scale patterns, and species-matched prey.</p>
+      </div>
+      <div class="item">
+        <h2>Built for Mobile</h2>
+        <p>Full-screen swipe steering, glowing cell trails, tactical boosters, and smooth 60 FPS performance in portrait or landscape.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="support">
+      <h2>Support &amp; Inquiries</h2>
+      <p>
+        Questions, bug reports, or privacy requests for <strong>Infinite Snake</strong> (<code>fyi.ifff.infinitesnake</code>)?
+        Reach us at <a href="mailto:dev@ifff.fyi"><strong>dev@ifff.fyi</strong></a>.
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 IfX3Dev &middot; ifff.fyi</span>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:dev@ifff.fyi">Contact</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
